@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Graph Algorithm Visualizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Graph Algorithm Visualizer</h1>
+        <p>
+          Interactive visualization of BFS and Dijkstra's algorithm on a
+          weighted directed graph. Click to add nodes, drag to connect
+          them, then watch the algorithm run step-by-step.
+        </p>
+      </header>
+
+      <main>
+        <section id="controls">
+          <div class="control-group">
+            <button id="mode-add-node" class="primary">Add Node</button>
+            <button id="mode-add-edge">Add Edge</button>
+            <button id="mode-move">Move</button>
+          </div>
+
+          <div class="control-group">
+            <label>
+              Algorithm
+              <select id="algorithm-select">
+                <option value="bfs">BFS (unweighted)</option>
+                <option value="dijkstra">Dijkstra (weighted)</option>
+              </select>
+            </label>
+            <label>
+              Step delay (ms)
+              <input type="number" id="delay-input" value="500" min="0" />
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label>
+              Start node
+              <select id="start-node-select"></select>
+            </label>
+            <label>
+              Target node
+              <select id="target-node-select"></select>
+            </label>
+            <button id="run-btn" class="primary">Run</button>
+            <button id="step-btn">Step</button>
+            <button id="reset-btn">Reset</button>
+          </div>
+        </section>
+
+        <section id="canvas-wrapper">
+          <svg id="graph-canvas"></svg>
+        </section>
+
+        <section id="log">
+          <h2>Algorithm steps</h2>
+          <ol id="log-list"></ol>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
